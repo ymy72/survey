@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey</title>
+<style>
+  body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f6f8;color:#333;
+       display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}
+  .box{max-width:440px;padding:32px}
+  .spin{width:40px;height:40px;border:4px solid #d8dde3;border-top-color:#2E6E8E;border-radius:50%;
+        margin:0 auto 20px;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  a{color:#2E6E8E}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="spin"></div>
+    <h2>Loading your survey…</h2>
+    <p>Please wait a moment. You will be redirected automatically.</p>
+    <p id="fallback" style="display:none">If you are not redirected, <a id="link" href="#">click here to continue</a>.</p>
+  </div>
+
+<script>
+  /* ===== 填入你 4 條 Google Form 嘅 link（保留引號同逗號）===== */
+  var forms = [
+    "https://forms.gle/f8wF9xhSQL1RMbLWA",  /* Condition 1: scenery + no label  風景・冇標示 */
+    "https://forms.gle/s35M99dmNi5KRgWW8",  /* Condition 2: scenery + AI label  風景・有標示 */s
+    "https://forms.gle/CVXrMn1jXxJNgUZA7",  /* Condition 3: people  + no label  人物・冇標示 */
+    "https://forms.gle/DBMdZmVgJs3JXokT7"   /* Condition 4: people  + AI label  人物・有標示 */
+  ];
+  /* ============================================================= */
+
+  var target = forms[Math.floor(Math.random() * forms.length)];
+  var l = document.getElementById("link");
+  l.href = target;
+  document.getElementById("fallback").style.display = "block";
+  window.location.replace(target);   /* replace = 撳返回唔會再隨機一次 */
+</script>
+</body>
+</html>
