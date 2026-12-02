@@ -23,20 +23,18 @@
   </div>
 
 <script>
-  /* ===== 填入你 4 條 Google Form 嘅 link（保留引號同逗號）===== */
   var forms = [
-    "https://forms.gle/f8wF9xhSQL1RMbLWA",  /* Condition 1: scenery + no label  風景・冇標示 */
-    "https://forms.gle/s35M99dmNi5KRgWW8",  /* Condition 2: scenery + AI label  風景・有標示 */s
-    "https://forms.gle/CVXrMn1jXxJNgUZA7",  /* Condition 3: people  + no label  人物・冇標示 */
-    "https://forms.gle/DBMdZmVgJs3JXokT7"   /* Condition 4: people  + AI label  人物・有標示 */
+    "https://forms.gle/wRBUhFjBhtgzqVkD7",  /* Condition 1: scenery + no label  風景・冇標示 */
+    "https://forms.gle/TYB24bBSgjCLdLXk7",  /* Condition 2: scenery + AI label  風景・有標示 */
+    "https://forms.gle/yRZBquZMwT1Rc6xC7",  /* Condition 3: people  + no label  人物・冇標示 */
+    "https://forms.gle/771aZeVnKcxhJ8oCA"   /* Condition 4: people  + AI label  人物・有標示 */
   ];
-  /* ============================================================= */
 
   var target = forms[Math.floor(Math.random() * forms.length)];
   var l = document.getElementById("link");
   l.href = target;
   document.getElementById("fallback").style.display = "block";
-  window.location.replace(target);   /* replace = 撳返回唔會再隨機一次 */
+  window.location.replace(target);
 </script>
 </body>
 </html>
